@@ -10,13 +10,17 @@ const getEnrollments = async (req, res) => {
                    e.email  AS estudiante_email,
                    c.nombre AS ciclo_nombre,
                    c.precio AS ciclo_precio,
-                   COALESCE(SUM(CASE WHEN p.estado = 'Aprobado' THEN p.monto ELSE 0 END), 0) AS pagado,
-                   (m.costo_total - COALESCE(SUM(CASE WHEN p.estado = 'Aprobado' THEN p.monto ELSE 0 END), 0)) AS saldo
+                   COALESCE(p.pagado, 0) AS pagado,
+                   (m.costo_total - COALESCE(p.pagado, 0)) AS saldo
             FROM matriculas m
             JOIN estudiantes e ON m.estudiante_id = e.id
             JOIN ciclos c      ON m.ciclo_id      = c.id
-            LEFT JOIN pagos p  ON p.matricula_id  = m.id
-            GROUP BY m.id
+            LEFT JOIN (
+                SELECT matricula_id, SUM(monto) AS pagado
+                FROM pagos
+                WHERE estado = 'Aprobado'
+                GROUP BY matricula_id
+            ) p ON p.matricula_id = m.id
             ORDER BY m.id DESC
         `);
         res.json(rows);
@@ -35,14 +39,18 @@ const getEnrollmentById = async (req, res) => {
                    e.dni    AS estudiante_dni,
                    c.nombre AS ciclo_nombre,
                    c.precio AS ciclo_precio,
-                   COALESCE(SUM(CASE WHEN p.estado = 'Aprobado' THEN p.monto ELSE 0 END), 0) AS pagado,
-                   (m.costo_total - COALESCE(SUM(CASE WHEN p.estado = 'Aprobado' THEN p.monto ELSE 0 END), 0)) AS saldo
+                   COALESCE(p.pagado, 0) AS pagado,
+                   (m.costo_total - COALESCE(p.pagado, 0)) AS saldo
             FROM matriculas m
             JOIN estudiantes e ON m.estudiante_id = e.id
             JOIN ciclos c      ON m.ciclo_id      = c.id
-            LEFT JOIN pagos p  ON p.matricula_id  = m.id
+            LEFT JOIN (
+                SELECT matricula_id, SUM(monto) AS pagado
+                FROM pagos
+                WHERE estado = 'Aprobado'
+                GROUP BY matricula_id
+            ) p ON p.matricula_id = m.id
             WHERE m.id = ?
-            GROUP BY m.id
         `, [req.params.id]);
 
         if (rows.length === 0)
@@ -60,13 +68,17 @@ const getEnrollmentsByStudent = async (req, res) => {
             SELECT m.*,
                    c.nombre AS ciclo_nombre,
                    c.precio AS ciclo_precio,
-                   COALESCE(SUM(CASE WHEN p.estado = 'Aprobado' THEN p.monto ELSE 0 END), 0) AS pagado,
-                   (m.costo_total - COALESCE(SUM(CASE WHEN p.estado = 'Aprobado' THEN p.monto ELSE 0 END), 0)) AS saldo
+                   COALESCE(p.pagado, 0) AS pagado,
+                   (m.costo_total - COALESCE(p.pagado, 0)) AS saldo
             FROM matriculas m
             JOIN ciclos c     ON m.ciclo_id     = c.id
-            LEFT JOIN pagos p ON p.matricula_id = m.id
+            LEFT JOIN (
+                SELECT matricula_id, SUM(monto) AS pagado
+                FROM pagos
+                WHERE estado = 'Aprobado'
+                GROUP BY matricula_id
+            ) p ON p.matricula_id = m.id
             WHERE m.estudiante_id = ?
-            GROUP BY m.id
             ORDER BY m.id DESC
         `, [req.params.studentId]);
         res.json(rows);

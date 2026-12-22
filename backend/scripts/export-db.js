@@ -23,7 +23,8 @@ async function main() {
     await connection.query('START TRANSACTION WITH CONSISTENT SNAPSHOT');
     for (const table of tables) {
       const [schema] = await connection.query('SHOW CREATE TABLE ??', [table]);
-      statements.push(schema[0]['Create Table'] + ';');
+      // MariaDB usa esta colación, que TiDB/MySQL no admite.
+      statements.push(schema[0]['Create Table'].replaceAll('utf8mb4_uca1400_ai_ci', 'utf8mb4_unicode_ci') + ';');
       const [rows] = await connection.query('SELECT * FROM ??', [table]);
       for (const row of rows) {
         const columns = Object.keys(row);

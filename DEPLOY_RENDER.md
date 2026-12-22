@@ -1,5 +1,17 @@
 # Publicar Nova Academy en Render
 
+## Enlaces del despliegue
+
+- Sitio: https://nova-academy-3kns.onrender.com/
+- Acceso: https://nova-academy-3kns.onrender.com/ingresar
+- API: https://nova-academy-api.onrender.com/api
+- Estado de la API: https://nova-academy-api.onrender.com/api/health
+
+Los servicios se crearon con el repositorio público. Para publicar cambios futuros,
+sube los commits a GitHub y usa **Manual Deploy > Deploy latest commit** en Render.
+Las credenciales están en las variables privadas del backend; las copias locales
+de migración se encuentran en `.deployment/`, excluido de Git.
+
 El proyecto actual usa React/Vite, una API Express y MySQL. El README original
 describe la primera versión; publicar solo el frontend no publica la base de datos.
 

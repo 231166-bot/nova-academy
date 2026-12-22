@@ -1,0 +1,69 @@
+[
+  {
+    "id": 1,
+    "student": "María Fernanda López",
+    "amount": 200,
+    "method": "Yape",
+    "date": "2026-11-10",
+    "status": "Aprobado",
+    "receipt": "comprobante1.jpg"
+  },
+  {
+    "id": 2,
+    "student": "Carlos Mendoza Ruiz",
+    "amount": 300,
+    "method": "Plin",
+    "date": "2026-11-11",
+    "status": "Anulado",
+    "receipt": "comprobante2.jpg"
+  },
+  {
+    "id": 3,
+    "student": "Andrea Quispe Soto",
+    "amount": 250,
+    "method": "Efectivo",
+    "date": "2026-11-12",
+    "status": "Aprobado",
+    "receipt": "Pago en efectivo"
+  },
+  {
+    "id": 4,
+    "student": "Carlos Mendoza Ruiz",
+    "fee": 4,
+    "amount": 400,
+    "method": "Efectivo",
+    "date": "2026-11-12",
+    "status": "Aprobado",
+    "receipt": "Sin comprobante"
+  },
+  {
+    "id": 5,
+    "student": "Carlos Mendoza Ruiz",
+    "fee": 4,
+    "amount": 50,
+    "method": "Efectivo",
+    "date": "2026-11-12",
+    "status": "Aprobado",
+    "receipt": "Sin comprobante"
+  },
+  {
+    "id": 6,
+    "student": "María Fernanda López",
+    "fee": 5,
+    "amount": 100,
+    "method": "Yape",
+    "date": "2026-11-12",
+    "status": "Pendiente",
+    "receipt": "Sin comprobante"
+  },
+  {
+    "id": 7,
+    "student": "María Fernanda López",
+    "fee": 6,
+    "amount": 100,
+    "method": "Efectivo",
+    "date": "2026-11-12",
+    "status": "Aprobado",
+    "receipt": "Sin comprobante"
+  }
+]

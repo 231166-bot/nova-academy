@@ -1,0 +1,29 @@
+[
+  {
+    "id": 1,
+    "name": "María Fernanda Lópes",
+    "dni": "72345678",
+    "email": "maria@gmail.com",
+    "phone": "987654321",
+    "cycle": "Ordinario",
+    "status": "Activo"
+  },
+  {
+    "id": 2,
+    "name": "Carlos Mendoza Ruiz",
+    "dni": "73456789",
+    "email": "carlos@gmail.com",
+    "phone": "976543210",
+    "cycle": "Primera Opción",
+    "status": "Activo"
+  },
+  {
+    "id": 3,
+    "name": "Andrea Quispe Soto",
+    "dni": "74567890",
+    "email": "andrea@gmail.com",
+    "phone": "965432187",
+    "cycle": "Intensivo",
+    "status": "Activo"
+  }
+]

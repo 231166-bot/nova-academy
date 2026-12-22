@@ -1,0 +1,1007 @@
+/* =========================================
+   NOVA ACADEMY - PÁGINA PÚBLICA
+========================================= */
+
+.nova-home {
+  --nova-navy: #0a1b42;
+  --nova-navy-light: #172b52;
+  --nova-teal: #008c88;
+  --nova-teal-dark: #007470;
+  --nova-aqua: #d9f7f4;
+  --nova-soft: #f2fbfb;
+  --nova-text: #43516a;
+  --nova-border: #dce9ed;
+  --nova-white: #ffffff;
+
+  color: var(--nova-navy);
+  background: var(--nova-white);
+  font-family: Arial, Helvetica, sans-serif;
+  line-height: 1.5;
+}
+
+.nova-home *,
+.nova-home *::before,
+.nova-home *::after {
+  box-sizing: border-box;
+}
+
+.nova-home h1,
+.nova-home h2,
+.nova-home h3,
+.nova-home h4,
+.nova-home p {
+  margin-top: 0;
+}
+
+.nova-home a {
+  text-decoration: none;
+}
+
+.nova-container {
+  width: min(1180px, calc(100% - 48px));
+  margin: 0 auto;
+}
+
+/* =========================================
+   ENCABEZADO
+========================================= */
+
+.nova-header {
+  background: #ffffff;
+  border-bottom: 1px solid #edf3f4;
+}
+
+.nova-header-content {
+  min-height: 80px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.nova-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--nova-teal);
+  flex-shrink: 0;
+}
+
+.nova-logo-icon {
+  color: #00aaa4;
+  font-size: 38px;
+  line-height: 1;
+}
+
+.nova-logo-text {
+  display: flex;
+  flex-direction: column;
+  font-size: 22px;
+  font-weight: 800;
+  line-height: 0.9;
+  letter-spacing: -1px;
+  color: var(--nova-teal);
+}
+
+.nova-logo-text strong {
+  font-size: 16px;
+  letter-spacing: -0.4px;
+  color: var(--nova-teal-dark);
+}
+
+.nova-nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 28px;
+}
+
+.nova-nav a {
+  color: var(--nova-navy);
+  font-size: 14px;
+  font-weight: 600;
+  transition: color 0.2s ease;
+}
+
+.nova-nav a:hover {
+  color: var(--nova-teal);
+}
+
+/* =========================================
+   BOTONES
+========================================= */
+
+.nova-button {
+  min-height: 48px;
+  padding: 13px 20px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  border: 1px solid var(--nova-teal);
+  border-radius: 9px;
+  background: var(--nova-teal);
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.3;
+  text-align: center;
+  transition:
+    background 0.2s ease,
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.nova-button:hover {
+  background: var(--nova-teal-dark);
+  border-color: var(--nova-teal-dark);
+  color: #ffffff;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 18px rgba(0, 140, 136, 0.16);
+}
+
+.nova-button-small {
+  min-height: 43px;
+  padding: 10px 16px;
+  white-space: nowrap;
+}
+
+.nova-button-outline {
+  background: #ffffff;
+  color: var(--nova-teal-dark);
+}
+
+.nova-button-outline:hover {
+  background: #e8faf8;
+  color: var(--nova-teal-dark);
+  border-color: var(--nova-teal);
+}
+
+/* =========================================
+   PORTADA
+========================================= */
+
+.nova-hero {
+  position: relative;
+  overflow: hidden;
+  padding: 78px 0 88px;
+  background:
+    radial-gradient(circle at 88% 18%,
+      rgba(87, 221, 211, 0.25),
+      transparent 29%),
+    linear-gradient(120deg, #f7fbff 10%, #eefbfa 100%);
+}
+
+.nova-hero::before {
+  content: "";
+  position: absolute;
+  width: 330px;
+  height: 330px;
+  right: -140px;
+  bottom: -210px;
+  border-radius: 50%;
+  background: #a9efea;
+}
+
+.nova-hero-content {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1.05fr;
+  align-items: center;
+  gap: 60px;
+}
+
+.nova-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 8px 13px;
+  margin-bottom: 20px;
+  border-radius: 999px;
+  background: #dff8f5;
+  color: var(--nova-teal-dark);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.nova-hero-text h1 {
+  margin-bottom: 20px;
+  color: var(--nova-navy);
+  font-size: clamp(38px, 4.8vw, 62px);
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: -2.4px;
+}
+
+.nova-hero-text h1 span {
+  color: var(--nova-teal);
+}
+
+.nova-hero-text>p {
+  max-width: 490px;
+  margin-bottom: 28px;
+  color: var(--nova-text);
+  font-size: 18px;
+  line-height: 1.7;
+}
+
+.nova-hero-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.nova-hero-note {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-top: 26px;
+  color: #627288;
+  font-size: 13px;
+}
+
+.nova-note-icon {
+  width: 23px;
+  height: 23px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: #d5f5ef;
+  color: var(--nova-teal-dark);
+  font-weight: 800;
+}
+
+/* =========================================
+   VISTA DE EJEMPLO
+========================================= */
+
+.nova-preview-wrapper {
+  position: relative;
+  padding: 16px 0 0;
+}
+
+.nova-preview-label {
+  position: absolute;
+  z-index: 2;
+  top: 0;
+  right: 15px;
+  padding: 7px 12px;
+  border: 1px solid #bfece7;
+  border-radius: 8px;
+  background: #e7fffb;
+  color: #006f6a;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.nova-preview {
+  min-height: 320px;
+  display: grid;
+  grid-template-columns: 145px 1fr;
+  overflow: hidden;
+  border: 8px solid #ffffff;
+  border-radius: 18px;
+  background: #ffffff;
+  box-shadow: 0 20px 55px rgba(18, 70, 92, 0.16);
+}
+
+.nova-preview-sidebar {
+  padding: 22px 11px;
+  background: var(--nova-navy);
+  color: #ffffff;
+}
+
+.nova-preview-logo {
+  padding: 0 8px 24px;
+  font-size: 17px;
+  font-weight: 800;
+}
+
+.nova-preview-logo span {
+  color: #2bddd1;
+  font-size: 21px;
+}
+
+.nova-preview-menu {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+  padding: 10px 8px;
+  border-radius: 6px;
+  color: #d5e3ef;
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+.nova-preview-menu.active {
+  background: #009d98;
+  color: #ffffff;
+}
+
+.nova-preview-main {
+  padding: 24px 20px;
+  background: #f9fcfd;
+}
+
+.nova-preview-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.nova-preview-heading small {
+  color: #8b9caf;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.nova-preview-heading h3 {
+  margin: 2px 0 0;
+  font-size: 19px;
+}
+
+.nova-preview-avatar {
+  width: 35px;
+  height: 35px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: #d8f7f3;
+  color: var(--nova-teal-dark);
+  font-weight: 800;
+}
+
+.nova-preview-cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.nova-preview-card {
+  padding: 15px 12px;
+  border: 1px solid #e6eff2;
+  border-radius: 9px;
+  background: #ffffff;
+}
+
+.nova-preview-card span,
+.nova-preview-card strong {
+  display: block;
+}
+
+.nova-preview-card span {
+  margin-bottom: 6px;
+  color: #718199;
+  font-size: 10px;
+}
+
+.nova-preview-card strong {
+  color: var(--nova-navy);
+  font-size: 15px;
+}
+
+.nova-preview-history {
+  margin-top: 22px;
+}
+
+.nova-preview-history h4 {
+  margin-bottom: 10px;
+  font-size: 13px;
+}
+
+.nova-preview-row {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  align-items: center;
+  gap: 9px;
+  padding: 10px 0;
+  border-bottom: 1px solid #e8eff2;
+  color: #64738a;
+  font-size: 10px;
+}
+
+.nova-preview-row strong {
+  color: var(--nova-navy);
+}
+
+.nova-paid {
+  padding: 4px 7px;
+  border-radius: 20px;
+  background: #dcf8ec;
+  color: #078456;
+  font-size: 9px;
+  font-weight: 700;
+}
+
+.nova-preview-disclaimer {
+  margin: 13px 0 0;
+  color: #8999a8;
+  font-size: 10px;
+  text-align: right;
+}
+
+/* =========================================
+   BENEFICIOS
+========================================= */
+
+.nova-benefits {
+  padding: 32px 0;
+  background: #effafa;
+}
+
+.nova-benefits-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.nova-benefit-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 23px 20px;
+  border: 1px solid #e9f3f3;
+  border-radius: 14px;
+  background: #ffffff;
+  box-shadow: 0 8px 24px rgba(24, 82, 100, 0.06);
+}
+
+.nova-benefit-icon,
+.nova-step-icon {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 14px;
+  background: #dcf8f4;
+}
+
+.nova-benefit-icon {
+  width: 55px;
+  height: 55px;
+  font-size: 25px;
+}
+
+.nova-benefit-card h3 {
+  margin-bottom: 6px;
+  font-size: 17px;
+  line-height: 1.25;
+}
+
+.nova-benefit-card p {
+  margin-bottom: 0;
+  color: var(--nova-text);
+  font-size: 13px;
+  line-height: 1.55;
+}
+
+/* =========================================
+   SECCIONES GENERALES
+========================================= */
+
+.nova-section {
+  padding: 84px 0;
+}
+
+.nova-section-heading {
+  max-width: 720px;
+  margin: 0 auto 40px;
+  text-align: center;
+}
+
+.nova-section-heading>span {
+  display: inline-block;
+  margin-bottom: 11px;
+  color: var(--nova-teal);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.nova-section-heading h2 {
+  margin-bottom: 12px;
+  font-size: clamp(27px, 3.2vw, 38px);
+  line-height: 1.18;
+  letter-spacing: -1px;
+}
+
+.nova-section-heading p {
+  margin-bottom: 0;
+  color: var(--nova-text);
+  font-size: 16px;
+}
+
+/* =========================================
+   PASOS
+========================================= */
+
+.nova-steps-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.nova-step {
+  position: relative;
+  padding: 28px;
+  border: 1px solid #e6f0f1;
+  border-radius: 16px;
+  background: #f7fbfc;
+}
+
+.nova-step-number {
+  position: absolute;
+  top: 23px;
+  right: 25px;
+  color: #b8deda;
+  font-size: 25px;
+  font-weight: 800;
+}
+
+.nova-step-icon {
+  width: 52px;
+  height: 52px;
+  margin-bottom: 20px;
+  font-size: 24px;
+}
+
+.nova-step h3 {
+  margin-bottom: 8px;
+  font-size: 19px;
+}
+
+.nova-step p {
+  margin-bottom: 0;
+  color: var(--nova-text);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+/* =========================================
+   CICLOS
+========================================= */
+
+.nova-cycles-section {
+  background: #f4fbfb;
+}
+
+.nova-cycles-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.nova-cycle-card {
+  display: flex;
+  flex-direction: column;
+  padding: 26px;
+  border: 1px solid #e1efef;
+  border-radius: 16px;
+  background: #ffffff;
+  box-shadow: 0 10px 28px rgba(21, 79, 94, 0.06);
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.nova-cycle-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 16px 34px rgba(21, 79, 94, 0.1);
+}
+
+.nova-cycle-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 23px;
+}
+
+.nova-cycle-icon {
+  width: 58px;
+  height: 58px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 14px;
+  background: #e3f9f7;
+  font-size: 27px;
+}
+
+.nova-cycle-tag {
+  padding: 6px 10px;
+  border-radius: 20px;
+  background: #eff9f8;
+  color: var(--nova-teal-dark);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.nova-cycle-card h3 {
+  margin-bottom: 8px;
+  font-size: 21px;
+}
+
+.nova-cycle-card>p {
+  min-height: 48px;
+  margin-bottom: 24px;
+  color: var(--nova-text);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.nova-cycle-price {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin-top: auto;
+  margin-bottom: 20px;
+  padding-top: 18px;
+  border-top: 1px solid #edf3f4;
+}
+
+.nova-cycle-price span {
+  color: #748399;
+  font-size: 12px;
+}
+
+.nova-cycle-price strong {
+  color: var(--nova-navy);
+  font-size: 26px;
+}
+
+.nova-cycle-button {
+  width: 100%;
+}
+
+.nova-cycle-note {
+  margin: 20px 0 0;
+  color: #758497;
+  font-size: 12px;
+  text-align: center;
+}
+
+/* =========================================
+   ACCESO
+========================================= */
+
+.nova-access-section {
+  padding-top: 84px;
+  padding-bottom: 84px;
+}
+
+.nova-access-card {
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  align-items: center;
+  gap: 40px;
+  overflow: hidden;
+  padding: 50px 55px;
+  border-radius: 22px;
+  background: linear-gradient(120deg, #e6f9f7, #f2fbfd);
+}
+
+.nova-access-label,
+.nova-contact-label {
+  display: inline-block;
+  margin-bottom: 12px;
+  color: var(--nova-teal);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+}
+
+.nova-access-card h2,
+.nova-contact-content h2 {
+  margin-bottom: 12px;
+  font-size: clamp(28px, 3vw, 38px);
+  line-height: 1.2;
+  letter-spacing: -1px;
+}
+
+.nova-access-card p {
+  max-width: 520px;
+  margin-bottom: 24px;
+  color: var(--nova-text);
+  font-size: 15px;
+}
+
+.nova-access-illustration {
+  position: relative;
+  min-height: 210px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.nova-access-circle {
+  width: 175px;
+  height: 175px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: #c5f3ed;
+  color: #009d97;
+  font-size: 100px;
+}
+
+.nova-access-floating {
+  position: absolute;
+  right: 0;
+  bottom: 2px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 15px;
+  border-radius: 12px;
+  background: #ffffff;
+  box-shadow: 0 10px 24px rgba(15, 98, 101, 0.1);
+}
+
+.nova-access-floating>span {
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: #dcf8f2;
+  color: var(--nova-teal);
+  font-weight: 800;
+}
+
+.nova-access-floating strong,
+.nova-access-floating small {
+  display: block;
+}
+
+.nova-access-floating strong {
+  font-size: 12px;
+}
+
+.nova-access-floating small {
+  margin-top: 3px;
+  color: #758497;
+  font-size: 10px;
+}
+
+/* =========================================
+   CONTACTO
+========================================= */
+
+.nova-contact-section {
+  padding: 65px 0;
+  background: #f9fcfc;
+}
+
+.nova-contact-content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 30px;
+}
+
+.nova-contact-content p {
+  max-width: 640px;
+  margin-bottom: 0;
+  color: var(--nova-text);
+  font-size: 15px;
+}
+
+/* =========================================
+   FOOTER
+========================================= */
+
+.nova-footer {
+  padding: 45px 0 20px;
+  background: var(--nova-navy);
+  color: #ffffff;
+}
+
+.nova-footer-content {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 30px;
+  padding-bottom: 35px;
+}
+
+.nova-footer-logo {
+  color: #ffffff;
+}
+
+.nova-footer-content p {
+  margin: 15px 0 0;
+  color: #b9c9d9;
+  font-size: 13px;
+}
+
+.nova-footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 25px;
+  padding-top: 12px;
+}
+
+.nova-footer-links a {
+  color: #d8e6ef;
+  font-size: 13px;
+}
+
+.nova-footer-links a:hover {
+  color: #68e4da;
+}
+
+.nova-footer-bottom {
+  padding-top: 18px;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  color: #a9bacb;
+  font-size: 12px;
+}
+
+/* =========================================
+   ACCESIBILIDAD
+========================================= */
+
+.nova-home a:focus-visible {
+  outline: 3px solid #f3a53b;
+  outline-offset: 3px;
+}
+
+/* =========================================
+   TABLETS
+========================================= */
+
+@media (max-width: 980px) {
+  .nova-nav {
+    gap: 16px;
+  }
+
+  .nova-nav a {
+    font-size: 12px;
+  }
+
+  .nova-hero-content {
+    gap: 28px;
+  }
+
+  .nova-benefits-grid {
+    gap: 12px;
+  }
+
+  .nova-benefit-card {
+    padding: 18px 14px;
+  }
+}
+
+/* =========================================
+   CELULARES
+========================================= */
+
+@media (max-width: 760px) {
+  .nova-container {
+    width: min(100% - 32px, 560px);
+  }
+
+  .nova-header-content {
+    min-height: 72px;
+    flex-wrap: wrap;
+    padding: 12px 0;
+  }
+
+  .nova-header-content>.nova-button {
+    margin-left: auto;
+  }
+
+  .nova-nav {
+    order: 3;
+    width: 100%;
+    justify-content: flex-start;
+    gap: 18px;
+    overflow-x: auto;
+    padding: 4px 0 6px;
+    white-space: nowrap;
+  }
+
+  .nova-hero {
+    padding: 52px 0 65px;
+  }
+
+  .nova-hero-content {
+    grid-template-columns: 1fr;
+    gap: 35px;
+  }
+
+  .nova-hero-text h1 {
+    font-size: clamp(38px, 10vw, 52px);
+  }
+
+  .nova-hero-text>p {
+    font-size: 16px;
+  }
+
+  .nova-benefits-grid,
+  .nova-steps-grid,
+  .nova-cycles-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .nova-section {
+    padding: 65px 0;
+  }
+
+  .nova-section-heading {
+    margin-bottom: 30px;
+  }
+
+  .nova-cycle-card>p {
+    min-height: auto;
+  }
+
+  .nova-access-card {
+    grid-template-columns: 1fr;
+    gap: 15px;
+    padding: 35px 25px;
+  }
+
+  .nova-access-illustration {
+    min-height: 190px;
+  }
+
+  .nova-contact-content,
+  .nova-footer-content {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .nova-footer-links {
+    gap: 16px;
+  }
+}
+
+@media (max-width: 420px) {
+  .nova-logo-text {
+    font-size: 19px;
+  }
+
+  .nova-logo-text strong {
+    font-size: 14px;
+  }
+
+  .nova-button-small {
+    padding: 9px 10px;
+    font-size: 12px;
+  }
+
+  .nova-hero-buttons {
+    flex-direction: column;
+  }
+
+  .nova-preview {
+    grid-template-columns: 100px 1fr;
+    border-width: 5px;
+  }
+
+  .nova-preview-sidebar {
+    padding: 18px 6px;
+  }
+
+  .nova-preview-menu {
+    gap: 4px;
+    padding: 8px 5px;
+    font-size: 9px;
+  }
+
+  .nova-preview-main {
+    padding: 18px 12px;
+  }
+
+  .nova-preview-card strong {
+    font-size: 12px;
+  }
+}

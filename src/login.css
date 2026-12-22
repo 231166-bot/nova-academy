@@ -1,0 +1,764 @@
+/* ============================================================
+   NOVA ACADEMY - ESTILOS DE INICIO DE SESIÓN (LOGIN)
+   Fiel al diseño de "Acceso Estudiante" y "Acceso Administrador"
+   ============================================================ */
+
+.nova-login-wrapper {
+  --nl-teal: #008c88;
+  --nl-teal-dark: #007470;
+  --nl-teal-light: #e6f7f5;
+  --nl-teal-lighter: #f0fbf9;
+  --nl-navy: #0a1b42;
+  --nl-navy-muted: #53647f;
+  --nl-border: #d7eae7;
+  --nl-card-bg: #ffffff;
+
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background:
+    radial-gradient(ellipse at 85% 15%, rgba(132, 230, 222, 0.45) 0%, transparent 55%),
+    radial-gradient(ellipse at 15% 85%, rgba(169, 239, 234, 0.35) 0%, transparent 60%),
+    linear-gradient(135deg, #f3fbfa 0%, #e3f5f3 50%, #f4fbfa 100%);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  color: var(--nl-navy);
+  box-sizing: border-box;
+}
+
+.nova-login-wrapper *,
+.nova-login-wrapper *::before,
+.nova-login-wrapper *::after {
+  box-sizing: border-box;
+}
+
+/* ------------------------------------------------------------
+   NAVBAR SUPERIOR
+   ------------------------------------------------------------ */
+.nova-login-header {
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid rgba(215, 234, 231, 0.8);
+  position: sticky;
+  top: 0;
+  z-index: 50;
+}
+
+.nova-login-header-content {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 12px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.nova-login-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  text-decoration: none;
+  color: var(--nl-teal);
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+}
+
+.nova-login-logo .logo-spark {
+  color: #00aaa4;
+  font-size: 26px;
+  line-height: 1;
+}
+
+.nova-login-logo strong {
+  display: block;
+  font-size: 15px;
+  font-weight: 800;
+  line-height: 1;
+  color: var(--nl-teal-dark);
+}
+
+.nova-login-nav {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+}
+
+.nova-login-nav a {
+  text-decoration: none;
+  color: var(--nl-navy-muted);
+  font-size: 14px;
+  font-weight: 600;
+  transition: color 0.2s ease;
+  position: relative;
+  padding: 4px 0;
+}
+
+.nova-login-nav a:hover {
+  color: var(--nl-teal);
+}
+
+.nova-login-nav a.active {
+  color: var(--nl-navy);
+  font-weight: 700;
+}
+
+.nova-login-nav a.active::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -6px;
+  height: 2.5px;
+  background: var(--nl-teal);
+  border-radius: 2px;
+}
+
+.nova-login-header-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--nl-teal);
+  color: #ffffff;
+  padding: 9px 18px;
+  border-radius: 999px;
+  text-decoration: none;
+  font-size: 13.5px;
+  font-weight: 700;
+  border: 1px solid var(--nl-teal);
+  transition: all 0.2s ease;
+  box-shadow: 0 4px 12px rgba(0, 140, 136, 0.2);
+}
+
+.nova-login-header-cta:hover {
+  background: var(--nl-teal-dark);
+  border-color: var(--nl-teal-dark);
+  transform: translateY(-1px);
+}
+
+/* ------------------------------------------------------------
+   SELECTOR DE VISTA / MOCKUP (Acceso Estudiante / Administrador)
+   ------------------------------------------------------------ */
+.nova-login-mode-bar {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  margin: 24px auto 0;
+  padding: 0 20px;
+}
+
+.nova-mode-chip {
+  padding: 7px 18px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  border: 1.5px solid transparent;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: #ffffff;
+  color: var(--nl-navy-muted);
+  box-shadow: 0 2px 8px rgba(0, 140, 136, 0.08);
+}
+
+.nova-mode-chip:hover {
+  border-color: var(--nl-teal);
+  color: var(--nl-teal-dark);
+}
+
+.nova-mode-chip.active {
+  background: #d5f2ee;
+  border-color: #00aaa4;
+  color: #005a56;
+  box-shadow: 0 4px 12px rgba(0, 140, 136, 0.18);
+}
+
+/* ------------------------------------------------------------
+   CONTENEDOR PRINCIPAL
+   ------------------------------------------------------------ */
+.nova-login-main {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 20px 40px;
+}
+
+.nova-login-card {
+  width: 100%;
+  max-width: 960px;
+  background: var(--nl-card-bg);
+  border-radius: 26px;
+  border: 1px solid var(--nl-border);
+  box-shadow:
+    0 24px 60px -15px rgba(0, 140, 136, 0.14),
+    0 10px 24px -10px rgba(10, 27, 66, 0.05);
+  display: grid;
+  grid-template-columns: 1.05fr 1fr;
+  overflow: hidden;
+  position: relative;
+}
+
+/* ------------------------------------------------------------
+   COLUMNA IZQUIERDA: ÁREA VISUAL
+   ------------------------------------------------------------ */
+.nova-login-visual {
+  position: relative;
+  background: linear-gradient(135deg, #e4f7f5 0%, #d0f0ec 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  min-height: 490px;
+  padding: 24px;
+}
+
+.nova-visual-backdrop {
+  position: absolute;
+  width: 320px;
+  height: 320px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(144, 238, 230, 0.6) 0%, rgba(200, 247, 243, 0) 70%);
+  top: 10%;
+  left: 10%;
+}
+
+.nova-visual-image-wrapper {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 440px;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 12px 30px rgba(0, 80, 80, 0.08);
+}
+
+.nova-visual-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+  transition: transform 0.4s ease;
+}
+
+/* Mockup de Laptop para Administrador */
+.nova-laptop-mockup {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(160deg, #f7fcfb 0%, #e7f7f5 100%);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.nova-laptop-frame {
+  width: 100%;
+  max-width: 400px;
+  background: #1e2633;
+  border-radius: 12px 12px 4px 4px;
+  padding: 8px 8px 12px;
+  box-shadow: 0 18px 36px rgba(10, 27, 66, 0.22);
+  position: relative;
+}
+
+.nova-laptop-frame::after {
+  content: "";
+  position: absolute;
+  bottom: -8px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 112%;
+  height: 8px;
+  background: #cfd6df;
+  border-radius: 0 0 8px 8px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+}
+
+.nova-laptop-screen {
+  background: #ffffff;
+  border-radius: 6px;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: 88px 1fr;
+  min-height: 220px;
+  font-size: 8px;
+}
+
+.nova-laptop-sidebar {
+  background: #007470;
+  color: #ffffff;
+  padding: 10px 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.nova-laptop-brand {
+  font-weight: 800;
+  font-size: 8.5px;
+  margin-bottom: 6px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.nova-laptop-item {
+  padding: 4px 6px;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.12);
+  font-size: 7.5px;
+  font-weight: 600;
+}
+
+.nova-laptop-content {
+  padding: 10px 12px;
+  background: #fbfdfd;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.nova-laptop-head {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-weight: 800;
+  font-size: 9.5px;
+  color: #0a1b42;
+}
+
+.nova-laptop-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 4px;
+}
+
+.nova-laptop-stat {
+  background: #ffffff;
+  border: 1px solid #e3eeec;
+  border-radius: 4px;
+  padding: 4px;
+  text-align: center;
+}
+
+.nova-laptop-stat span {
+  display: block;
+  font-size: 6.5px;
+  color: #6a7c92;
+}
+
+.nova-laptop-stat strong {
+  display: block;
+  font-size: 8.5px;
+  color: #007470;
+}
+
+.nova-laptop-charts {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 6px;
+  margin-top: 2px;
+}
+
+.nova-laptop-chart-box {
+  background: #ffffff;
+  border: 1px solid #e3eeec;
+  border-radius: 4px;
+  padding: 6px;
+}
+
+.nova-laptop-bars {
+  display: flex;
+  align-items: flex-end;
+  gap: 4px;
+  height: 40px;
+  margin-top: 6px;
+}
+
+.nova-laptop-bar {
+  flex: 1;
+  background: #00aaa4;
+  border-radius: 2px 2px 0 0;
+}
+
+.nova-laptop-donut {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: conic-gradient(#008c88 0% 78%, #e2f4f2 78% 100%);
+  margin: 4px auto 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.nova-laptop-donut-hole {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 7.5px;
+  color: #008c88;
+}
+
+/* Floating Pill Badge en la imagen */
+.nova-visual-floating-pill {
+  position: absolute;
+  bottom: 20px;
+  left: 20px;
+  background: #ffffff;
+  border-radius: 999px;
+  padding: 8px 18px 8px 10px;
+  box-shadow: 0 10px 25px rgba(0, 80, 80, 0.16);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  z-index: 10;
+  border: 1px solid rgba(215, 234, 231, 0.7);
+}
+
+.nova-pill-icon-circle {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: #d3f3ee;
+  color: var(--nl-teal-dark);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  flex-shrink: 0;
+}
+
+.nova-pill-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.25;
+}
+
+.nova-pill-text strong {
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--nl-navy);
+  letter-spacing: -0.2px;
+}
+
+.nova-pill-text span {
+  font-size: 11px;
+  color: var(--nl-navy-muted);
+  font-weight: 600;
+}
+
+.nova-sparkle-rays {
+  display: inline-flex;
+  gap: 2px;
+  margin-left: 3px;
+  color: #00aaa4;
+  font-size: 11px;
+}
+
+/* ------------------------------------------------------------
+   COLUMNA DERECHA: FORMULARIO
+   ------------------------------------------------------------ */
+.nova-login-form-area {
+  padding: 42px 40px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.nova-form-header {
+  margin-bottom: 20px;
+}
+
+.nova-form-title {
+  font-size: 27px;
+  font-weight: 800;
+  color: var(--nl-navy);
+  line-height: 1.15;
+  letter-spacing: -0.8px;
+  margin: 0 0 8px;
+}
+
+.nova-title-spark {
+  display: inline-flex;
+  gap: 2px;
+  color: #00aaa4;
+  font-size: 14px;
+  vertical-align: top;
+  margin-left: 4px;
+}
+
+.nova-form-subtitle {
+  font-size: 14px;
+  color: var(--nl-navy-muted);
+  margin: 0 0 16px;
+  line-height: 1.5;
+}
+
+/* Badge de Rol actual (Estudiante / Administrador) */
+.nova-role-pill-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  background: #d7f4ef;
+  color: #006b66;
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 700;
+  border: 1px solid #b7eae2;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.nova-role-pill-badge:hover {
+  background: #c3eee7;
+  transform: translateY(-1px);
+}
+
+.nova-role-pill-badge .switch-hint {
+  font-size: 10px;
+  background: #ffffff;
+  color: #007470;
+  padding: 2px 7px;
+  border-radius: 999px;
+  margin-left: 4px;
+  font-weight: 800;
+}
+
+/* Campos de entrada */
+.nova-login-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.nova-input-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.nova-input-label {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--nl-navy);
+  letter-spacing: -0.2px;
+}
+
+.nova-input-box {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.nova-input-box input {
+  width: 100%;
+  height: 48px;
+  border: 1.5px solid var(--nl-border);
+  border-radius: 10px;
+  padding: 0 42px 0 38px;
+  font-size: 14px;
+  color: var(--nl-navy);
+  background: #ffffff;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.nova-input-box input::placeholder {
+  color: #92a3b7;
+  font-size: 13.5px;
+}
+
+.nova-input-box input:focus {
+  border-color: var(--nl-teal);
+  box-shadow: 0 0 0 3.5px rgba(0, 140, 136, 0.12);
+}
+
+.nova-input-left-icon {
+  position: absolute;
+  left: 13px;
+  color: #7d90a6;
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.nova-input-toggle-eye {
+  position: absolute;
+  right: 12px;
+  background: none;
+  border: none;
+  color: #7d90a6;
+  cursor: pointer;
+  padding: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: color 0.2s ease;
+}
+
+.nova-input-toggle-eye:hover {
+  color: var(--nl-teal);
+}
+
+/* Olvidaste contraseña */
+.nova-forgot-pass-wrap {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: -6px;
+}
+
+.nova-forgot-pass {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--nl-teal);
+  text-decoration: none;
+  transition: color 0.2s ease, text-decoration 0.2s ease;
+}
+
+.nova-forgot-pass:hover {
+  color: var(--nl-teal-dark);
+  text-decoration: underline;
+}
+
+/* Mensajes de error */
+.nova-login-error {
+  background: #fdf2f2;
+  border-left: 3.5px solid #d32f2f;
+  color: #b71c1c;
+  padding: 9px 12px;
+  border-radius: 0 6px 6px 0;
+  font-size: 13px;
+  font-weight: 600;
+  margin: 0;
+}
+
+/* Botón Iniciar Sesión */
+.nova-submit-btn {
+  height: 48px;
+  width: 100%;
+  border-radius: 999px;
+  border: none;
+  background: var(--nl-teal);
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: 0 6px 18px rgba(0, 140, 136, 0.25);
+  margin-top: 4px;
+}
+
+.nova-submit-btn:hover {
+  background: var(--nl-teal-dark);
+  box-shadow: 0 8px 22px rgba(0, 140, 136, 0.32);
+  transform: translateY(-1.5px);
+}
+
+.nova-submit-btn:disabled {
+  opacity: 0.7;
+  cursor: wait;
+  transform: none;
+}
+
+/* Enlace Volver al inicio */
+.nova-back-home {
+  margin-top: 18px;
+  text-align: center;
+}
+
+.nova-back-home a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--nl-navy-muted);
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.nova-back-home a:hover {
+  color: var(--nl-teal);
+}
+
+/* Caja de demostración rápida */
+.nova-quick-demo {
+  margin-top: 18px;
+  padding: 12px 14px;
+  background: #f2fbf9;
+  border: 1px dashed #b7e4dd;
+  border-radius: 10px;
+  font-size: 12px;
+  color: #3f6060;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.nova-quick-demo-btn {
+  padding: 4px 10px;
+  border-radius: 6px;
+  border: 1px solid #a3ded5;
+  background: #ffffff;
+  color: var(--nl-teal-dark);
+  font-size: 11.5px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.nova-quick-demo-btn:hover {
+  background: var(--nl-teal);
+  color: #ffffff;
+  border-color: var(--nl-teal);
+}
+
+/* ------------------------------------------------------------
+   RESPONSIVE DESIGN (Tablets y celulares)
+   ------------------------------------------------------------ */
+@media (max-width: 860px) {
+  .nova-login-card {
+    grid-template-columns: 1fr;
+    max-width: 480px;
+  }
+
+  .nova-login-visual {
+    min-height: 260px;
+    padding: 16px;
+  }
+
+  .nova-visual-image-wrapper {
+    min-height: 230px;
+  }
+
+  .nova-login-form-area {
+    padding: 30px 24px;
+  }
+
+  .nova-login-nav {
+    display: none;
+  }
+}
+

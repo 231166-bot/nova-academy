@@ -1,0 +1,23 @@
+[
+  {
+    "id": 1,
+    "name": "Primera Opción",
+    "price": 700,
+    "horario": "Lunes a viernes · Mañana",
+    "status": "Activo"
+  },
+  {
+    "id": 2,
+    "name": "Ordinario",
+    "price": 600,
+    "horario": "Lunes a viernes · Tarde",
+    "status": "Activo"
+  },
+  {
+    "id": 3,
+    "name": "Intensivo",
+    "price": 500,
+    "horario": "Lunes a sábado · Noche",
+    "status": "Activo"
+  }
+]

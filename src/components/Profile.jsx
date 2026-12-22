@@ -1,0 +1,2 @@
+import React from 'react';
+export default function Profile({student,cycles,fees}){const enrolled=cycles.filter(c=>fees.some(f=>f.cycle===c.id));return <><span className="eyebrow">MI CUENTA</span><h1>Mi perfil</h1><p>Información general y estado académico del estudiante.</p><div className="card profile"><div className="avatar">{student?.nombre?.slice(0,1)}</div><div><h2>{student?.nombre}</h2><p>DNI: {student?.dni}<br/>Correo: {student?.correo}</p><p><strong>Ciclos:</strong> {enrolled.map(c=>c.nombre).join(', ')||'Sin inscripción'}</p></div></div></>}

@@ -7,6 +7,7 @@ const pool = mysql.createPool({
     user: process.env.DB_USER || "root",
     password: process.env.DB_PASSWORD || "1234",
     database: process.env.DB_NAME || "nova_academy",
+    ...(process.env.DB_SSL === "true" ? { ssl: { rejectUnauthorized: true } } : {}),
     waitForConnections: true,
     connectionLimit: 10,
     queueLimit: 0

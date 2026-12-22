@@ -228,7 +228,7 @@ export function AppProvider({ children }) {
       setBackendConnected(isConnected);
 
       if (!isConnected) {
-        setApiError('Backend no detectado en http://localhost:3001');
+        setApiError('No se pudo conectar con el servidor. Intenta nuevamente en unos momentos.');
         setStudents(initialStudents);
         setCycles(initialCycles);
         if (!localStorage.getItem('nova_payments')) {
